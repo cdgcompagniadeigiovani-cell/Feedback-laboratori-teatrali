@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per conoscerci meglio — Teatro Adulti · CDG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/pietro-cdg.woff" as="font" type="font/woff" crossorigin>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,p{margin:0}
+.pagina{max-width:680px;margin:0 auto;overflow:hidden}
+.testa,.intro,.sez,.invio,.thanks,footer{padding-left:20px;padding-right:20px}
+.intro p+p{margin-top:12px}
+.dom{display:block;margin:0 0 28px;border:0;padding:0;min-width:0}
+.dom:last-child{margin-bottom:0}
+.q{display:block;margin:0 0 9px;padding:0}
+textarea,select,input.txt{display:block;width:100%;font:inherit;font-size:17px;color:inherit;margin:0;border-radius:0}
+input.corto{max-width:140px}
+textarea{min-height:100px;resize:vertical}
+input.altro{margin-top:12px}
+.cond:not(.aperta){display:none}
+.scala{display:flex;gap:8px}
+.scala label{flex:1;position:relative;margin:0}
+.scala input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;width:100%;height:100%}
+.scala span{display:block;text-align:center;padding:14px 0;font-weight:700}
+.estremi{display:flex;justify-content:space-between;gap:20px;font-size:.88rem;margin-top:8px;line-height:1.3}
+.estremi span:last-child{text-align:right}
+.nota{font-size:.92rem;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{position:relative;margin:0}
+.chips span{display:block;padding:9px 14px}
+.riquadro{margin:0 0 28px}
+.banda,.foto,.strappo{display:none}
+.invio{margin-top:48px}
+.submit{display:block;width:100%;font:inherit;font-size:1.12rem;font-weight:700;cursor:pointer;padding:18px;border:0}
+.submit:disabled{opacity:.6;cursor:default}
+.err{display:none;margin-top:14px;padding:12px 14px;background:#fbecec;color:#7a2230;border:1px solid #e7b9b9}
+.thanks{display:none;text-align:center;padding-top:56px;padding-bottom:40px}
+.thanks h2{margin-bottom:14px}
+.thanks p+p{margin-top:8px}
+.firma{margin-top:18px!important;font-weight:700}
+footer{text-align:center;font-size:.85rem;padding-top:36px;padding-bottom:48px}
+
+@font-face{font-family:'Pietro';src:url('assets/pietro-cdg.woff') format('woff');font-display:swap;size-adjust:185%}
+:root{--carta:#F2EEE3;--bianco:#FFFDF8;--ink:#1F1D1A;--muto:#6A645A;--penna:#2846D6;--quad:rgba(70,90,130,.14)}
+body{font-family:'Inter Tight',system-ui,-apple-system,sans-serif;background:linear-gradient(#E6EBF2,#D5DCE6);color:var(--ink)}
+.foglio{max-width:696px;margin:0 auto;padding:10px 8px 26px;filter:drop-shadow(0 2px 4px rgba(40,50,70,.2))}
+.pagina{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.33%200%200%200%200%20.28%200%200%200%200%20.2%200%200%200%20.13%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E"),var(--carta);clip-path:polygon(0.00% 1.4px, 2.78% 0.6px, 5.56% 2.3px, 8.33% 0.4px, 11.11% 2.1px, 13.89% 0.4px, 16.67% 1.3px, 19.44% 0.7px, 22.22% 0.9px, 25.00% 3.1px, 27.78% 2.6px, 30.56% 1.0px, 33.33% 2.8px, 36.11% 0.7px, 38.89% 1.3px, 41.67% 2.7px, 44.44% 2.1px, 47.22% 0.3px, 50.00% 3.2px, 52.78% 0.7px, 55.56% 0.8px, 58.33% 2.5px, 61.11% 1.1px, 63.89% 0.9px, 66.67% 0.2px, 69.44% 0.3px, 72.22% 1.9px, 75.00% 0.8px, 77.78% 1.9px, 80.56% 1.2px, 83.33% 1.5px, 86.11% 3.1px, 88.89% 1.5px, 91.67% 1.8px, 94.44% 2.8px, 97.22% 0.6px, 100.00% 0.5px, calc(100% - 2.9px) 0.909%, calc(100% - 2.6px) 1.818%, calc(100% - 0.8px) 2.727%, calc(100% - 0.6px) 3.636%, calc(100% - 2.4px) 4.545%, calc(100% - 3.0px) 5.455%, calc(100% - 0.6px) 6.364%, calc(100% - 3.0px) 7.273%, calc(100% - 2.8px) 8.182%, calc(100% - 1.9px) 9.091%, calc(100% - 1.3px) 10.000%, calc(100% - 0.3px) 10.909%, calc(100% - 0.1px) 11.818%, calc(100% - 3.1px) 12.727%, calc(100% - 0.8px) 13.636%, calc(100% - 2.3px) 14.545%, calc(100% - 0.8px) 15.455%, calc(100% - 2.6px) 16.364%, calc(100% - 1.9px) 17.273%, calc(100% - 0.9px) 18.182%, calc(100% - 0.6px) 19.091%, calc(100% - 2.3px) 20.000%, calc(100% - 0.2px) 20.909%, calc(100% - 0.7px) 21.818%, calc(100% - 1.8px) 22.727%, calc(100% - 2.7px) 23.636%, calc(100% - 2.0px) 24.545%, calc(100% - 0.9px) 25.455%, calc(100% - 2.9px) 26.364%, calc(100% - 0.7px) 27.273%, calc(100% - 0.1px) 28.182%, calc(100% - 0.9px) 29.091%, calc(100% - 1.4px) 30.000%, calc(100% - 0.2px) 30.909%, calc(100% - 0.6px) 31.818%, calc(100% - 1.2px) 32.727%, calc(100% - 1.8px) 33.636%, calc(100% - 0.4px) 34.545%, calc(100% - 1.2px) 35.455%, calc(100% - 2.9px) 36.364%, calc(100% - 3.1px) 37.273%, calc(100% - 2.1px) 38.182%, calc(100% - 2.2px) 39.091%, calc(100% - 1.9px) 40.000%, calc(100% - 0.4px) 40.909%, calc(100% - 0.1px) 41.818%, calc(100% - 0.1px) 42.727%, calc(100% - 2.9px) 43.636%, calc(100% - 2.2px) 44.545%, calc(100% - 3.1px) 45.455%, calc(100% - 0.1px) 46.364%, calc(100% - 2.0px) 47.273%, calc(100% - 1.5px) 48.182%, calc(100% - 2.3px) 49.091%, calc(100% - 1.0px) 50.000%, calc(100% - 3.2px) 50.909%, calc(100% - 0.2px) 51.818%, calc(100% - 1.7px) 52.727%, calc(100% - 2.4px) 53.636%, calc(100% - 2.9px) 54.545%, calc(100% - 2.4px) 55.455%, calc(100% - 2.3px) 56.364%, calc(100% - 2.5px) 57.273%, calc(100% - 2.9px) 58.182%, calc(100% - 1.1px) 59.091%, calc(100% - 2.2px) 60.000%, calc(100% - 2.9px) 60.909%, calc(100% - 2.8px) 61.818%, calc(100% - 1.3px) 62.727%, calc(100% - 2.5px) 63.636%, calc(100% - 2.8px) 64.545%, calc(100% - 1.8px) 65.455%, calc(100% - 2.0px) 66.364%, calc(100% - 1.2px) 67.273%, calc(100% - 1.9px) 68.182%, calc(100% - 1.9px) 69.091%, calc(100% - 0.3px) 70.000%, calc(100% - 2.0px) 70.909%, calc(100% - 3.2px) 71.818%, calc(100% - 2.8px) 72.727%, calc(100% - 2.3px) 73.636%, calc(100% - 1.2px) 74.545%, calc(100% - 2.4px) 75.455%, calc(100% - 1.9px) 76.364%, calc(100% - 1.4px) 77.273%, calc(100% - 2.7px) 78.182%, calc(100% - 0.3px) 79.091%, calc(100% - 2.4px) 80.000%, calc(100% - 0.1px) 80.909%, calc(100% - 1.9px) 81.818%, calc(100% - 1.5px) 82.727%, calc(100% - 0.7px) 83.636%, calc(100% - 2.2px) 84.545%, calc(100% - 1.6px) 85.455%, calc(100% - 2.0px) 86.364%, calc(100% - 2.9px) 87.273%, calc(100% - 0.8px) 88.182%, calc(100% - 0.0px) 89.091%, calc(100% - 1.0px) 90.000%, calc(100% - 2.2px) 90.909%, calc(100% - 0.6px) 91.818%, calc(100% - 0.5px) 92.727%, calc(100% - 2.9px) 93.636%, calc(100% - 2.1px) 94.545%, calc(100% - 1.4px) 95.455%, calc(100% - 2.9px) 96.364%, calc(100% - 1.0px) 97.273%, calc(100% - 2.1px) 98.182%, calc(100% - 0.6px) 99.091%, 100.00% calc(100% - 1.4px), 97.22% calc(100% - 2.6px), 94.44% calc(100% - 2.9px), 91.67% calc(100% - 2.8px), 88.89% calc(100% - 1.2px), 86.11% calc(100% - 1.9px), 83.33% calc(100% - 1.0px), 80.56% calc(100% - 0.4px), 77.78% calc(100% - 1.6px), 75.00% calc(100% - 2.7px), 72.22% calc(100% - 2.7px), 69.44% calc(100% - 2.3px), 66.67% calc(100% - 3.0px), 63.89% calc(100% - 0.9px), 61.11% calc(100% - 0.5px), 58.33% calc(100% - 1.4px), 55.56% calc(100% - 0.9px), 52.78% calc(100% - 0.7px), 50.00% calc(100% - 1.3px), 47.22% calc(100% - 2.0px), 44.44% calc(100% - 1.6px), 41.67% calc(100% - 1.0px), 38.89% calc(100% - 2.7px), 36.11% calc(100% - 3.1px), 33.33% calc(100% - 1.4px), 30.56% calc(100% - 0.2px), 27.78% calc(100% - 0.1px), 25.00% calc(100% - 2.8px), 22.22% calc(100% - 0.1px), 19.44% calc(100% - 2.3px), 16.67% calc(100% - 1.8px), 13.89% calc(100% - 1.0px), 11.11% calc(100% - 2.5px), 8.33% calc(100% - 0.1px), 5.56% calc(100% - 0.4px), 2.78% calc(100% - 1.5px), 0.00% calc(100% - 0.1px), 2.7px 99.091%, 0.8px 98.182%, 0.5px 97.273%, 0.2px 96.364%, 2.0px 95.455%, 1.4px 94.545%, 2.0px 93.636%, 2.1px 92.727%, 2.6px 91.818%, 3.1px 90.909%, 2.2px 90.000%, 0.6px 89.091%, 1.5px 88.182%, 0.6px 87.273%, 0.0px 86.364%, 1.5px 85.455%, 2.3px 84.545%, 0.6px 83.636%, 0.9px 82.727%, 1.1px 81.818%, 2.2px 80.909%, 1.7px 80.000%, 2.0px 79.091%, 2.4px 78.182%, 1.3px 77.273%, 2.5px 76.364%, 2.9px 75.455%, 0.3px 74.545%, 3.0px 73.636%, 2.3px 72.727%, 0.4px 71.818%, 1.5px 70.909%, 2.0px 70.000%, 2.9px 69.091%, 1.2px 68.182%, 1.8px 67.273%, 2.8px 66.364%, 2.5px 65.455%, 3.0px 64.545%, 1.5px 63.636%, 2.1px 62.727%, 0.7px 61.818%, 2.3px 60.909%, 2.6px 60.000%, 2.1px 59.091%, 2.3px 58.182%, 0.7px 57.273%, 2.9px 56.364%, 3.1px 55.455%, 3.1px 54.545%, 1.7px 53.636%, 2.5px 52.727%, 1.0px 51.818%, 2.9px 50.909%, 2.7px 50.000%, 1.1px 49.091%, 0.3px 48.182%, 1.4px 47.273%, 1.8px 46.364%, 2.5px 45.455%, 1.6px 44.545%, 0.1px 43.636%, 2.6px 42.727%, 0.2px 41.818%, 2.6px 40.909%, 0.6px 40.000%, 1.1px 39.091%, 2.5px 38.182%, 0.4px 37.273%, 0.5px 36.364%, 1.7px 35.455%, 2.3px 34.545%, 2.7px 33.636%, 2.2px 32.727%, 3.0px 31.818%, 1.6px 30.909%, 3.0px 30.000%, 0.3px 29.091%, 0.7px 28.182%, 1.7px 27.273%, 0.9px 26.364%, 2.3px 25.455%, 2.0px 24.545%, 1.7px 23.636%, 2.7px 22.727%, 1.8px 21.818%, 1.0px 20.909%, 1.2px 20.000%, 2.7px 19.091%, 2.9px 18.182%, 0.7px 17.273%, 2.7px 16.364%, 3.1px 15.455%, 1.7px 14.545%, 1.8px 13.636%, 0.6px 12.727%, 1.7px 11.818%, 1.6px 10.909%, 1.9px 10.000%, 0.1px 9.091%, 3.1px 8.182%, 1.7px 7.273%, 1.3px 6.364%, 2.6px 5.455%, 1.8px 4.545%, 1.6px 3.636%, 2.2px 2.727%, 0.2px 1.818%, 1.7px 0.909%)}
+.testa{position:relative;padding-top:30px;padding-bottom:0;
+  background-image:linear-gradient(var(--quad) 1px,transparent 1px),linear-gradient(90deg,var(--quad) 1px,transparent 1px);background-size:22px 22px}
+.occhiello{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muto)}
+h1{font-family:'Pietro','Inter Tight',sans-serif;font-weight:400;font-size:clamp(2.3rem,10.5vw,3.5rem);line-height:1.08;margin-top:14px;letter-spacing:-.04em;
+  -webkit-text-stroke:1.6px var(--ink);position:relative;z-index:2}
+.ev{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M4%207%20L38%204%20L80%206%20L121%203%20L163%206%20L197%204%20L199%2015%20L196%2027%20L198%2036%20L160%2034%20L118%2037%20L77%2035%20L35%2038%20L2%2035%20L4%2022%20Z%27%20fill%3D%27%23FF5C9E%27%20fill-opacity%3D%27.62%27%2F%3E%3C%2Fsvg%3E") left 72%/100% 52% no-repeat;padding:0 .1em}
+.scadenza{display:inline-block;margin-top:14px;font-weight:700;font-size:1.02rem;padding-bottom:7px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2010%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%206%20C20%202%2034%209%2052%205%20C70%201%2086%208%20104%205%20C122%202%20140%209%20158%205%20C172%202%20186%207%20198%204%27%20fill%3D%27none%27%20stroke%3D%27%232846D6%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E") left bottom/100% 9px no-repeat;position:relative;z-index:2}
+.foto{display:block;position:relative;margin:4px -20px 0 0}
+.foto img{display:block;width:100%;height:auto}
+.foto figcaption{position:absolute;right:14px;top:-26px;width:104px;text-align:right;font-family:'Pietro','Inter Tight',sans-serif;transform:rotate(-4deg)}
+.dida{display:block;font-size:1.02rem;letter-spacing:-.03em;color:var(--penna);-webkit-text-stroke:.45px var(--penna);line-height:1.1}
+.dida::after{content:"";display:block;width:40px;height:34px;margin:0 0 0 auto;margin-right:58%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2060%2050%27%3E%3Cpath%20d%3D%27M54%204%20C40%208%2022%2018%2012%2040%20M12%2040%20L8%2026%20M12%2040%20L24%2033%27%20fill%3D%27none%27%20stroke%3D%27%232846D6%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.credito{display:block;font-size:.78rem;color:var(--muto);margin-top:2px}
+.strappo{display:block;position:absolute;left:0;right:0;bottom:-1px;height:46px;pointer-events:none;filter:drop-shadow(0 -1.5px 1.5px rgba(60,50,30,.25))}
+.strappo::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27260%27%20height%3D%27260%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%273%27%20stitchTiles%3D%27stitch%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.33%200%200%200%200%20.28%200%200%200%200%20.2%200%200%200%20.13%200%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27%2F%3E%3C%2Fsvg%3E"),var(--carta);clip-path:polygon(0.00% 5.1px, 1.43% 6.0px, 2.86% 9.3px, 4.29% 5.2px, 5.71% 5.6px, 7.14% 6.3px, 8.57% 2.7px, 10.00% 5.6px, 11.43% 6.7px, 12.86% 8.1px, 14.29% 1.8px, 15.71% 3.7px, 17.14% 1.8px, 18.57% 8.3px, 20.00% 7.2px, 21.43% 1.4px, 22.86% 9.8px, 24.29% 9.7px, 25.71% 6.9px, 27.14% 6.5px, 28.57% 2.4px, 30.00% 1.1px, 31.43% 5.8px, 32.86% 1.5px, 34.29% 2.7px, 35.71% 3.2px, 37.14% 1.3px, 38.57% 5.2px, 40.00% 5.0px, 41.43% 8.6px, 42.86% 5.7px, 44.29% 6.8px, 45.71% 5.5px, 47.14% 7.0px, 48.57% 5.1px, 50.00% 3.5px, 51.43% 10.0px, 52.86% 10.0px, 54.29% 8.6px, 55.71% 7.4px, 57.14% 3.8px, 58.57% 3.1px, 60.00% 3.6px, 61.43% 1.6px, 62.86% 7.9px, 64.29% 4.6px, 65.71% 8.6px, 67.14% 4.5px, 68.57% 9.6px, 70.00% 8.6px, 71.43% 1.0px, 72.86% 2.9px, 74.29% 9.2px, 75.71% 5.2px, 77.14% 9.8px, 78.57% 4.6px, 80.00% 1.7px, 81.43% 6.7px, 82.86% 8.0px, 84.29% 3.4px, 85.71% 1.8px, 87.14% 4.0px, 88.57% 9.7px, 90.00% 7.8px, 91.43% 2.1px, 92.86% 3.2px, 94.29% 1.9px, 95.71% 1.5px, 97.14% 8.2px, 98.57% 2.6px, 100.00% 6.0px, 100% 100%, 0% 100%)}
+.intro{padding-top:6px}
+.sez{margin-top:52px}
+.sez h2{display:block;margin-bottom:22px;font-weight:400}
+.sez-n{display:block;font-size:0;margin-bottom:4px}
+.sez-n::before{content:attr(data-scena);font-family:'Inter Tight',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muto)}
+.sez-t{font-family:'Pietro','Inter Tight',sans-serif;font-size:1.8rem;line-height:1.25;letter-spacing:-.035em;-webkit-text-stroke:1px var(--ink);
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M4%207%20L38%204%20L80%206%20L121%203%20L163%206%20L197%204%20L199%2015%20L196%2027%20L198%2036%20L160%2034%20L118%2037%20L77%2035%20L35%2038%20L2%2035%20L4%2022%20Z%27%20fill%3D%27%23FF5C9E%27%20fill-opacity%3D%27.62%27%2F%3E%3C%2Fsvg%3E") left 74%/100% 50% no-repeat;padding:0 8px 0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.q{font-weight:600;font-size:1.05rem;line-height:1.38}
+.n::after{content:"."}
+.hint{font-style:italic;font-weight:400;color:var(--muto)}
+.req{color:var(--penna)}
+div.dom{display:grid;grid-template-columns:46px 1fr;align-items:start}
+div.dom>.q{grid-column:1/-1}
+div.dom::before{content:"Tu:";grid-row:2;grid-column:1;font-family:'Pietro',sans-serif;font-size:1.4rem;line-height:1;color:var(--penna);
+  -webkit-text-stroke:.5px var(--penna);padding-top:9px;transform:rotate(-5deg);transform-origin:left center}
+div.dom>textarea,div.dom>select,div.dom>input{grid-row:2;grid-column:2}
+textarea,select,input.txt{background:var(--bianco);border:1.5px solid var(--ink);border-radius:3px;padding:11px 12px}
+textarea{background:repeating-linear-gradient(transparent 0 29px,#CBD7EA 29px 30px) var(--bianco);background-attachment:local;line-height:30px;padding:0 12px;min-height:92px}
+textarea:focus,select:focus,input.txt:focus{outline:none;border-color:var(--penna);box-shadow:0 0 0 3px rgba(40,70,214,.18)}
+.chips label{padding:1px}
+.chips span{border:1.5px dashed #9A9384;border-radius:999px;padding:8px 14px;background:rgba(255,253,248,.55)}
+.chips input:checked+span{border-color:transparent;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2060%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M38%209%20C95%20-1%20188%203%20195%2027%20C201%2050%20112%2060%2048%2055%20C4%2051%20-2%2025%2030%2012%20C62%201%20128%200%20162%209%27%20fill%3D%27none%27%20stroke%3D%27%232846D6%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;font-weight:700;color:var(--ink)}
+.scala span{border:1.5px solid var(--ink);border-radius:3px;background:var(--bianco);font-weight:600}
+.scala input:checked+span{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2060%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M38%209%20C95%20-1%20188%203%20195%2027%20C201%2050%20112%2060%2048%2055%20C4%2051%20-2%2025%2030%2012%20C62%201%20128%200%20162%209%27%20fill%3D%27none%27%20stroke%3D%27%232846D6%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27%2F%3E%3C%2Fsvg%3E") center/78% 86% no-repeat,var(--bianco);border-color:var(--penna);color:var(--penna);font-weight:800}
+.chips input:focus-visible+span,.scala input:focus-visible+span{outline:2px solid var(--penna);outline-offset:2px}
+.estremi{color:var(--muto)}
+.nota{font-family:'Pietro','Inter Tight',sans-serif;font-size:1.2rem;line-height:1.35;letter-spacing:-.03em;color:var(--penna);-webkit-text-stroke:.4px var(--penna);margin-top:14px;transform:rotate(-1.2deg)}
+.riquadro{position:relative;background:var(--bianco);padding:22px 18px 16px;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.14);transform:rotate(-.8deg);margin:8px 4px 32px}
+.riquadro::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:22px;margin-left:-43px;background:rgba(228,219,186,.8);transform:rotate(2.5deg)}
+.cond{border-left:2px solid var(--penna);padding-left:12px}
+.invio{margin-top:52px}
+.submit{background:var(--ink);color:var(--carta);border-radius:3px;font-family:'Pietro','Inter Tight',sans-serif;font-weight:400;font-size:2.05rem;line-height:1.1;padding:10px 18px 13px;letter-spacing:-.02em;-webkit-text-stroke:.9px var(--carta)}
+.submit:hover{background:#000}
+.thanks h2{display:inline-block;font-family:'Pietro',sans-serif;font-weight:400;font-size:2.8rem;-webkit-text-stroke:1.4px var(--ink);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M4%207%20L38%204%20L80%206%20L121%203%20L163%206%20L197%204%20L199%2015%20L196%2027%20L198%2036%20L160%2034%20L118%2037%20L77%2035%20L35%2038%20L2%2035%20L4%2022%20Z%27%20fill%3D%27%23FF5C9E%27%20fill-opacity%3D%27.62%27%2F%3E%3C%2Fsvg%3E") left 72%/100% 50% no-repeat;padding:0 10px}
+.firma{font-family:'Pietro',sans-serif;font-weight:400!important;font-size:1.3rem;color:var(--penna);-webkit-text-stroke:.5px var(--penna)}
+footer{color:var(--muto)}
+.foto{display:none}.testa{padding-bottom:52px}.strappo{height:34px}
+</style>
+</head>
+<body>
+<div class="foglio"><div class="pagina">
+  <header class="testa">
+    <p class="occhiello">Laboratorio Teatro Adulti · inverno 2026/27</p>
+    <h1>Per conoscerci <span class="ev">meglio</span></h1>
+    <p class="scadenza">Entro mercoledì 9 dicembre</p>
+    <div class="strappo" aria-hidden="true"></div>
+  </header>
+  <div class="intro">
+    <p>Abbiamo appena cominciato, e prima di andare avanti ci piacerebbe conoscerti meglio: cosa ti ha portato qui, cosa ti aspetti, fin dove ti va di arrivare. Ci aiuta a costruire il laboratorio sulle persone che ci sono.</p>
+    <p>Non è un test e non ci sono risposte giuste. Scrivi come ti viene, anche una riga sola, e lascia vuota ogni domanda a cui non ti va di rispondere. Le risposte restano a Pietro e Salvo: nessuno del gruppo le vedrà.</p>
+  </div>
+  <div class="banda" aria-hidden="true">/teatro adulti &nbsp;/ri/creare insieme &nbsp;/inverno 26-27 &nbsp;/teatro adulti</div>
+  <form id="form">
+    <section class="sez" data-parola="tu"><h2><span class="sez-n" data-n="1" data-rom="I" data-scena="Scena prima">1</span> <span class="sez-t">Per conoscerti</span></h2><div class="dom"><label class="q" for="nome"><span class="t">Nome e cognome</span> <span class="req">*</span></label><input class="txt" type="text" id="nome" name="nome" autocomplete="name" required></div><div class="dom"><label class="q" for="eta"><span class="t">Età</span></label><input class="txt corto" type="number" id="eta" name="eta" min="16" max="99" inputmode="numeric"></div><div class="dom"><label class="q" for="note"><span class="t">C'è qualcosa che è bene sappiamo per farti stare bene in sala?</span> <span class="hint">(salute, movimenti che ti costano fatica, stare seduti a terra, DSA…)</span></label><textarea id="note" name="note"></textarea></div></section><section class="sez" data-parola="prima"><h2><span class="sez-n" data-n="2" data-rom="II" data-scena="Scena seconda">2</span> <span class="sez-t">Da dove arrivi</span></h2><div class="dom"><label class="q" for="esperienza"><span class="n" data-nn="01">1</span> <span class="t">Hai già fatto teatro?</span></label><select id="esperienza" name="esperienza"><option value="">—</option><option>No, è la prima volta</option><option>Sì, ma mai con la Compagnia</option><option>Sì, anche con la Compagnia</option></select></div><div class="dom cond" id="box-dove"><label class="q" for="dove"><span class="t">Dove l'hai fatto, e per quanto tempo?</span> <span class="hint">(facoltativo)</span></label><input class="txt" type="text" id="dove" name="dove"></div><div class="dom cond" id="box-ritorno"><label class="q" for="ritorno"><span class="t">Pensando ai laboratori che hai già fatto con noi: cosa ti piacerebbe ritrovare quest'anno, e cosa vorresti trovare di diverso?</span></label><textarea id="ritorno" name="ritorno"></textarea></div></section><section class="sez" data-parola="perché"><h2><span class="sez-n" data-n="3" data-rom="III" data-scena="Scena terza">3</span> <span class="sez-t">Perché sei qui</span></h2><div class="dom"><label class="q" for="perche"><span class="n" data-nn="02">2</span> <span class="t">Cosa ti ha fatto venire voglia di iscriverti?</span> <span class="hint">(anche un motivo piccolo o pratico va bene)</span></label><textarea id="perche" name="perche"></textarea></div><div class="dom"><label class="q" for="aspettative"><span class="n" data-nn="03">3</span> <span class="t">Cosa ti aspetti da questi mesi di laboratorio?</span></label><textarea id="aspettative" name="aspettative"></textarea></div><div class="dom"><label class="q" for="porta"><span class="n" data-nn="04">4</span> <span class="t">Se alla fine potessi portarti a casa <b>una</b> cosa, quale sarebbe?</span></label><textarea id="porta" name="porta"></textarea></div></section><section class="sez" data-parola="fare"><h2><span class="sez-n" data-n="4" data-rom="IV" data-scena="Scena quarta">4</span> <span class="sez-t">Cosa ti piacerebbe fare</span></h2><fieldset class="dom"><legend class="q"><span class="n" data-nn="05">5</span> <span class="t">Su cosa ti piacerebbe fare esperienza?</span> <span class="hint">(quante vuoi)</span></legend><div class="chips"><label><input type="checkbox" name="aree" value="Recitazione"><span>Recitazione</span></label><label><input type="checkbox" name="aree" value="Voce e parola"><span>Voce e parola</span></label><label><input type="checkbox" name="aree" value="Corpo e movimento"><span>Corpo e movimento</span></label><label><input type="checkbox" name="aree" value="Improvvisazione"><span>Improvvisazione</span></label><label><input type="checkbox" name="aree" value="Presenza e relazione"><span>Presenza e relazione</span></label><label><input type="checkbox" name="aree" value="Emozioni"><span>Emozioni</span></label><label><input type="checkbox" name="aree" value="Costruzione del personaggio"><span>Costruzione del personaggio</span></label><label><input type="checkbox" name="aree" value="Inventare storie e scene"><span>Inventare storie e scene</span></label><label><input type="checkbox" name="aree" value="Lavoro sul testo"><span>Lavoro sul testo</span></label><label><input type="checkbox" name="aree" value="Stare in gruppo"><span>Stare in gruppo</span></label><label><input type="checkbox" name="aree" value="Dietro le quinte"><span>Dietro le quinte (scena/luci/costumi)</span></label></div><input class="txt altro" type="text" name="aree_altro" placeholder="Altro (scrivilo qui)" aria-label="Altro"></fieldset><div class="dom"><label class="q" for="desiderio"><span class="n" data-nn="06">6</span> <span class="t">C'è qualcosa che ti piacerebbe fare in scena e non hai mai fatto?</span></label><textarea id="desiderio" name="desiderio"></textarea></div><div class="dom"><label class="q" for="memoria"><span class="n" data-nn="07">7</span> <span class="t">Imparare le battute a memoria, per te:</span></label><select id="memoria" name="memoria"><option value="">—</option><option>Mi viene facile</option><option>Mi costa un po'</option><option>Mi costa molta fatica</option><option>Non lo so ancora</option></select></div></section><section class="sez" data-parola="fin dove"><h2><span class="sez-n" data-n="5" data-rom="V" data-scena="Scena quinta">5</span> <span class="sez-t">Fin dove ti va di arrivare</span></h2><p class="riquadro">Quest'anno costruiremo il lavoro partendo anche da voi: da sensazioni, ricordi, cose che conoscete bene. Ognuno sceglie quanto mettere di sé, e nessuno ti chiederà di raccontare fatti tuoi.</p><fieldset class="dom"><legend class="q"><span class="n" data-nn="08">8</span> <span class="t">Quanto ti va di mettere in gioco qualcosa di tuo?</span></legend><div class="scala"><label><input type="radio" name="profondita" value="1"><span>1</span></label><label><input type="radio" name="profondita" value="2"><span>2</span></label><label><input type="radio" name="profondita" value="3"><span>3</span></label><label><input type="radio" name="profondita" value="4"><span>4</span></label><label><input type="radio" name="profondita" value="5"><span>5</span></label></div><div class="estremi"><span>poco, preferisco giocare in superficie</span><span>molto, mi va di andare a fondo</span></div><p class="nota">Ogni numero va bene, e puoi cambiare idea strada facendo.</p></fieldset><div class="dom"><label class="q" for="sicuro"><span class="n" data-nn="09">9</span> <span class="t">Quando lavoriamo su cose che ti riguardano, cosa ti aiuta a sentirti al sicuro?</span></label><textarea id="sicuro" name="sicuro"></textarea></div></section><section class="sez" data-parola="insieme"><h2><span class="sez-n" data-n="6" data-rom="VI" data-scena="Scena sesta">6</span> <span class="sez-t">Per costruire insieme</span></h2><div class="dom"><label class="q" for="competenze"><span class="n" data-nn="10">10</span> <span class="t">Sai fare qualcosa che ti va di mettere in gioco?</span> <span class="hint">(suonare uno strumento, cantare, ballare, disegnare, cucire, costruire…)</span></label><textarea id="competenze" name="competenze"></textarea></div><div class="dom"><label class="q" for="altro"><span class="n" data-nn="11">11</span> <span class="t">Vuoi dirci o chiederci qualcosa?</span></label><textarea id="altro" name="altro"></textarea></div></section>
+    <div class="invio">
+      <button type="submit" class="submit" id="btn">Invia</button>
+      <div class="err" id="err">Non siamo riusciti a inviare. Controlla la connessione e riprova.</div>
+    </div>
+  </form>
+  <div class="thanks" id="thanks">
+    <h2>Grazie</h2>
+    <p>Le tue risposte sono arrivate. Ci aiutano a preparare gli incontri pensando anche a te.</p>
+    <p>Ci vediamo in sala.</p>
+    <p class="firma">Pietro e Salvo</p>
+  </div>
+  <footer>Compagnia dei Giovani · APS-ETS</footer>
+</div></div>
+<script>
+  // stesso Apps Script dei questionari di fine laboratorio (vedi ISTRUZIONI.md)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyzt5aD8JiRrv5X2Ce8GIv15tsCCEVEEFp4VH8OyivmWA-ZcP4GeiY0VjhNRUtlAZpM/exec";
+  const SCHEDA = "Ingresso adulti 26-27";
+
+  // ordine fisso: name del campo -> intestazione di colonna nel foglio
+  const CAMPI = [
+    ["nome",        "Nome e cognome"],
+    ["eta",         "Età"],
+    ["note",        "Note (salute/movimento/DSA)"],
+    ["esperienza",  "Esperienza teatro"],
+    ["dove",        "Dove/quanto (altrove)"],
+    ["ritorno",     "Da ritrovare / di diverso (già con la CDG)"],
+    ["perche",      "Motivo dell'iscrizione"],
+    ["aspettative", "Cosa si aspetta"],
+    ["porta",       "Una cosa da portare a casa"],
+    ["aree",        "Su cosa fare esperienza"],
+    ["aree_altro",  "Altro (fare esperienza)"],
+    ["desiderio",   "Cosa vorrebbe fare in scena"],
+    ["memoria",     "Memoria delle battute"],
+    ["profondita",  "Quanto mettere di sé (1-5)"],
+    ["sicuro",      "Cosa aiuta a sentirsi al sicuro"],
+    ["competenze",  "Competenze da mettere in gioco"],
+    ["altro",       "Domande/altro"]
+  ];
+
+  // domande che compaiono solo per chi ha già fatto teatro
+  const esperienza = document.getElementById("esperienza");
+  const boxDove = document.getElementById("box-dove");
+  const boxRitorno = document.getElementById("box-ritorno");
+  function aggiornaCondizionali() {
+    const i = esperienza.selectedIndex;
+    boxDove.classList.toggle("aperta", i === 2);
+    boxRitorno.classList.toggle("aperta", i === 3);
+  }
+  esperienza.addEventListener("change", aggiornaCondizionali);
+  aggiornaCondizionali();
+
+  const form = document.getElementById("form");
+  const btn = document.getElementById("btn");
+  const err = document.getElementById("err");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    err.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "Invio…";
+
+    const fd = new FormData(form);
+    const i = esperienza.selectedIndex;
+    const risposte = {};
+    for (const [name, header] of CAMPI) {
+      let v = (name === "aree") ? fd.getAll("aree").join(", ") : (fd.get(name) || "");
+      // una risposta scritta e poi nascosta cambiando la scelta non va nel foglio
+      if (name === "dove" && i !== 2) v = "";
+      if (name === "ritorno" && i !== 3) v = "";
+      risposte[header] = v;
+    }
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ scheda: SCHEDA, risposte: risposte })
+      });
+      form.style.display = "none";
+      document.querySelector(".intro").style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e2) {
+      err.style.display = "block";
+      btn.disabled = false;
+      btn.textContent = "Invia";
+    }
+  });
+</script>
+</body>
+</html>
